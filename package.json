@@ -1,0 +1,13 @@
+{
+  "name": "taskadmin-docs",
+  "version": "0.0.1",
+  "description": "Documentation site for the TaskAdmin API and MCP endpoint.",
+  "scripts": {
+    "dev": "mint dev",
+    "check": "mint validate && mint broken-links"
+  },
+  "private": true,
+  "devDependencies": {
+    "mint": "^4.3.121"
+  }
+}

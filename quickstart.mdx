@@ -1,0 +1,42 @@
+---
+title: "Quickstart"
+description: "From a key to a first answer in three steps."
+---
+
+## 1. Get a key
+
+TaskAdmin creates an API key for your organization when it sets up the connection. The key starts with `tak_` and is shown once. Keep it in a secret store or an environment variable.
+
+```sh
+export TASKADMIN_API_KEY=tak_your_key_here
+```
+
+An Owner of your organization can see the key's name, status and record under **API Keys** in the dashboard. See [API keys](/guides/api-keys).
+
+## 2. Ask what the key can read
+
+```sh
+curl -s https://api.taskadmin.ai/mcp \
+  -H "Authorization: Bearer $TASKADMIN_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_context","arguments":{}}}'
+```
+
+The answer names your organization and the agents the key can read.
+
+## 3. Search the conversations
+
+```sh
+curl -s https://api.taskadmin.ai/mcp \
+  -H "Authorization: Bearer $TASKADMIN_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_conversations","arguments":{"phrases":["weekend","saturday"]}}}'
+```
+
+Each matching conversation comes back with the text around the match and a link to the full conversation in the dashboard.
+
+## Next
+
+- [Connect an AI agent](/guides/connect-an-agent) to the MCP endpoint.
+- See every [tool](/guides/mcp).
+- Call the [GraphQL API](/api/overview) from your own code.

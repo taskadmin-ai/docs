@@ -1,0 +1,33 @@
+---
+title: "TaskAdmin API"
+description: "Read your AI chat agent's conversations from your own tools and agents."
+---
+
+TaskAdmin runs an AI chat agent on your website. It answers visitors, captures leads and records every conversation.
+
+The API lets a program read those conversations. The usual program is an AI agent of your own: someone on your team asks it a question in chat, and it answers from the record.
+
+- "Did anyone ask about weekend appointments this month?"
+- "Which leads came in last week?"
+- "What are visitors asking that our agent could not answer?"
+
+## Two ways in
+
+<CardGroup cols={2}>
+  <Card title="MCP endpoint" icon="plug" href="/guides/mcp">
+    Seven read-only tools for an AI agent. The quickest way to connect one.
+  </Card>
+  <Card title="GraphQL API" icon="code" href="/api/overview">
+    The same reads as GraphQL operations, for your own scripts.
+  </Card>
+</CardGroup>
+
+Both take the same [API key](/guides/api-keys) and reach exactly the same data.
+
+## What a key can do
+
+- Read conversations, transcripts, tool calls, link clicks and analytics.
+- Only for your organization, and only for the agents the key names.
+- Nothing else. A key cannot change an agent, its instructions, its tools or your organization.
+
+Start with the [quickstart](/quickstart).

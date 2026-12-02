@@ -1,0 +1,42 @@
+---
+title: "Security and privacy"
+description: "What a key can reach, what is recorded, and how long data is kept."
+---
+
+## What a key can reach
+
+- **One organization.** A key belongs to an organization. Asking for another organization's agent or conversation answers "not found", the same as an ID that does not exist.
+- **Named agents.** A key lists the agents it can read. It cannot read another agent, even in the same organization.
+- **Reads only.** No operation open to a key changes anything.
+
+## What a key never receives
+
+| Not returned                                   | Why                                               |
+| ---------------------------------------------- | ------------------------------------------------- |
+| A visitor's IP address, browser or visitor ID  | A program reading conversations has no use for them |
+| The agent's instructions, tools setup and keys | TaskAdmin manages these                           |
+| Model, token counts and cost                   | Internal                                          |
+
+Conversations do contain what visitors typed. That can include a name, an email address or a phone number.
+
+## How a key is stored
+
+TaskAdmin stores a SHA-256 fingerprint of the key, not the key. Nobody at TaskAdmin can read your key back. If you lose it, a new one is created and the old one revoked.
+
+## Every request is recorded
+
+Each request a key makes is kept for one year: what was asked for (the operation, the agent, the dates, the search phrases), how many items came back and whether it succeeded. The record never holds the messages. An Owner reads it in the dashboard under **API Keys**, **View record**.
+
+## Retention
+
+Messages are deleted 60 days after a conversation starts. So are the visitor's IP address, browser and visitor ID. Counts (turns, tools called, links clicked) are kept for analytics.
+
+A search or a transcript only reaches conversations whose messages still exist.
+
+<Warning>
+  Whatever your agent copies into a chat channel stays there after TaskAdmin deletes the original. Have the agent summarize and link to the conversation, and repeat a visitor's contact details only when someone needs that lead.
+</Warning>
+
+## If a key is exposed
+
+An Owner revokes it under **API Keys**. It stops working at once. Then ask TaskAdmin for a new one.

@@ -1,0 +1,60 @@
+---
+title: "Answering common questions"
+description: "Which tools answer the questions teams ask most."
+---
+
+## "Did anyone ask about X this month?"
+
+`search_conversations` with a few wordings of X and the month as `from` and `to`.
+
+```json
+{
+  "name": "search_conversations",
+  "arguments": {
+    "phrases": ["gift card", "gift certificate", "voucher"],
+    "speaker": "visitor",
+    "from": "2026-11-01",
+    "to": "2026-11-30"
+  }
+}
+```
+
+Search matches words, not meaning. If it finds nothing, the agent should say that nothing matched those words, then offer to read the period with `list_conversations`.
+
+## "Which leads came in?"
+
+When your website agent saves a lead, it calls a tool. The calls to that tool are the leads, with the details the visitor gave.
+
+```json
+{
+  "name": "list_tool_calls",
+  "arguments": { "toolName": "save_lead", "from": "2026-11-24" }
+}
+```
+
+Leave `toolName` out once to see what your agent's tools are called.
+
+## "Which leads have we not followed up?"
+
+TaskAdmin records that a lead was captured. It does not record what your team did next. If your team tracks follow-up somewhere else, such as a spreadsheet or a CRM, the agent needs to read that too and match on the conversation ID.
+
+## "What could our agent not answer?"
+
+Nothing marks a question as unanswered. The agent reads the period and judges:
+
+```json
+{
+  "name": "list_conversations",
+  "arguments": { "includeTranscripts": true, "from": "2026-11-01", "to": "2026-11-30" }
+}
+```
+
+It reads 25 conversations a page. Have the agent give its examples as links so a person can check them.
+
+## "How busy were we?"
+
+`get_analytics` for the period, with your time zone so days and hours line up with yours.
+
+## "Are people clicking the booking link?"
+
+`list_link_clicks` with `urlContains` set to part of the link's address.

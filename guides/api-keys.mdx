@@ -1,0 +1,55 @@
+---
+title: "API keys"
+description: "What a key is, who manages it, and how to use it."
+---
+
+An API key lets a program read your organization's conversations without a person signing in.
+
+## What a key is
+
+- It belongs to your **organization**, not to a person. It keeps working when the person who set it up leaves.
+- It names the **agents** it can read.
+- It **only reads**: conversations, transcripts, tool calls, link clicks and analytics.
+- It looks like `tak_` followed by 64 characters.
+
+## Who manages keys
+
+| Action                              | Who                              |
+| ----------------------------------- | -------------------------------- |
+| Create a key                        | TaskAdmin, when it sets up a connection |
+| See keys and each key's record      | Owners of the organization       |
+| Revoke a key                        | Owners of the organization       |
+
+Owners find them under **API Keys** in the organization's menu.
+
+## Using a key
+
+Send it as a bearer token on every request:
+
+```http
+Authorization: Bearer tak_your_key_here
+```
+
+Keep it in an environment variable or a secret store. Never put it in a prompt, a chat message, a skill file or source control.
+
+## Expiry
+
+A key expires 90 days or one year after it is made, or never, as chosen when it is created. An expired key answers `401` with a message that says when it expired.
+
+## Replacing a key
+
+There is no rotate button. Two keys can work at once, which makes replacing one safe:
+
+1. Ask for a second key.
+2. Put it in your program.
+3. Check **Last used** moves on the new key.
+4. Revoke the old key.
+
+An organization can have 10 active keys.
+
+## What a key cannot do
+
+- Read another organization, or an agent it does not name.
+- Change an agent, its instructions, its tools or its branding.
+- Invite or remove people, or see who is in the organization.
+- Create, list or revoke keys.

@@ -1,0 +1,53 @@
+---
+title: "Limits and errors"
+description: "Rate limits, request limits and what each error means."
+---
+
+## Rate limit
+
+A key can make **60 requests a minute**. Over that, a request answers `429` with a `Retry-After` header in seconds.
+
+- One MCP tool call is one request.
+- One HTTP request to `/graphql` is one request, even when it batches several operations.
+
+## Request limits
+
+| Limit                                  | Value            |
+| -------------------------------------- | ---------------- |
+| Date range                             | 731 days         |
+| Page size                              | 100              |
+| Page size with messages                | 25               |
+| Search phrases                         | 10, each 2 to 200 characters |
+| Search results                         | 50 conversations |
+| GraphQL query length                   | 10,000 characters |
+| GraphQL operations in one batch        | 20               |
+| GraphQL aliases in one query           | 30               |
+| MCP messages in one request            | 10               |
+
+## Errors
+
+On `/mcp`, a key problem is an HTTP status with a JSON body. On `/graphql`, the status is `200` and the message is in `errors[0].message`.
+
+| Message                                         | Meaning                                                              |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| `That API key is not valid`                     | The key is wrong or malformed. `401`.                                |
+| `That API key was revoked`                      | An Owner revoked it. `401`.                                          |
+| `That API key expired on 2026-11-30`            | Ask for a new one. `401`.                                            |
+| `This API key can make 60 requests a minute...` | Wait the number of seconds given. `429`.                             |
+| `API keys cannot do this`                       | The operation is not open to keys. `403`.                            |
+| `Agent not found`                               | No such agent, or the key does not name it                           |
+| `Date range cannot be longer than 731 days`     | Narrow `startDate` and `endDate`                                     |
+| `Each phrase must be 2 to 200 characters long`  | Fix the search phrases                                               |
+| `Internal server error`                         | Something failed on our side. Try again shortly.                     |
+
+The `conversation` query answers `null`, not an error, for a conversation the key cannot read.
+
+## MCP tool problems
+
+A tool that cannot do its work returns a normal JSON-RPC result with `isError: true` and a sentence in `content[0].text`. Protocol problems use JSON-RPC error codes:
+
+| Code     | Meaning                       |
+| -------- | ----------------------------- |
+| `-32600` | Not a JSON-RPC 2.0 request    |
+| `-32601` | Method not found              |
+| `-32602` | Unknown tool                  |

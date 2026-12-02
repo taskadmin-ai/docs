@@ -1,0 +1,61 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "TaskAdmin",
+  "description": "Read your AI chat agent's conversations from your own tools and agents.",
+  "colors": {
+    "primary": "#1565c0",
+    "light": "#5e92f3",
+    "dark": "#1565c0"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Docs",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": ["index", "quickstart", "security"]
+          },
+          {
+            "group": "Guides",
+            "pages": ["guides/api-keys", "guides/mcp", "guides/connect-an-agent", "guides/answering-questions"]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "GraphQL API",
+            "pages": ["api/overview", "api/operations", "api/limits-and-errors"]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "groups": [
+          {
+            "group": "Changelog",
+            "pages": ["changelog"]
+          }
+        ]
+      }
+    ]
+  },
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude"]
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "TaskAdmin",
+        "items": [
+          { "label": "Website", "href": "https://www.taskadmin.ai" },
+          { "label": "Terms of Service", "href": "https://www.taskadmin.ai/legal/terms" },
+          { "label": "Privacy Policy", "href": "https://www.taskadmin.ai/legal/privacy" }
+        ]
+      }
+    ]
+  }
+}
