@@ -5,10 +5,11 @@ description: "Rate limits, request limits and what each error means."
 
 ## Rate limit
 
-A key can make **60 requests a minute**. Over that, a request answers `429` with a `Retry-After` header in seconds.
+A key can make **60 calls a minute**. Over that, a call answers `429` with a `Retry-After` header in seconds.
 
-- One MCP tool call is one request.
-- One HTTP request to `/graphql` is one request, even when it batches several operations.
+- One MCP message is one call. A batch of 10 tool calls is 10 calls.
+- One GraphQL operation is one call. A query with three top-level fields is three calls, and so is a batch of three queries.
+- Over GraphQL, a limited operation comes back as an error with the code `RATE_LIMITED`. The HTTP status is still `200` when other operations in the same request were answered.
 
 ## Request limits
 
