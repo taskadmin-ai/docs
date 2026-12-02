@@ -29,12 +29,13 @@ Every conversation in an answer carries a `url` that opens it in the dashboard.
 
 ## Arguments the tools share
 
+The tools read the public chat with your visitors. They never read the internal staff chat.
+
 | Argument   | Meaning                                                                                              |
 | ---------- | ---------------------------------------------------------------------------------------------------- |
 | `agent`    | The agent's name or ID, from `get_context`. Leave it out when the key reads only one agent.         |
 | `from`     | Start of the period: `2026-11-01` or `2026-11-01T14:00:00Z`, in UTC. Defaults to 30 days before `to`. |
 | `to`       | End of the period. A date alone includes that whole day. Defaults to now.                            |
-| `audience` | `visitors` (the public chat), `staff` (the internal chat) or `all`, the default                      |
 | `page`     | Which page, starting at 0. Lists hold 25 a page.                                                     |
 
 ### search_conversations

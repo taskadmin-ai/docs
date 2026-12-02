@@ -42,7 +42,7 @@ Every other operation answers `API keys cannot do this`. That includes every mut
 - **Pages** start at 0. `pageSize` is at most 100, or 25 when messages are included.
 - **IDs.** Agent IDs are UUIDs. Conversation IDs are strings.
 - **Roles in messages.** `USER` is the visitor. `ASSISTANT` is the agent.
-- **`internalFilter`** narrows to `"external"` (the public chat) or `"internal"` (the staff chat). Leave it out for both.
+- **Visitor conversations only.** A key reads the public chat. It never gets the internal staff chat, and the `internalFilter` argument has no effect for a key.
 - **Introspection is off.** This reference is the list of what a key can call.
 
 ## Fields a key gets empty
