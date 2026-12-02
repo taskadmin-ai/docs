@@ -36,7 +36,7 @@ On `/mcp`, a key problem is an HTTP status with a JSON body. On `/graphql`, the 
 | `That API key expired on 2026-11-30`            | Ask for a new one. `401`.                                            |
 | `This API key can make 60 requests a minute...` | Wait the number of seconds given. `429`.                             |
 | `API keys cannot do this`                       | The operation is not open to keys. `403`.                            |
-| `Agent not found`                               | No such agent, or the key does not name it                           |
+| `Agent not found`                               | No such agent, or the key does not name it. Error code `NOT_FOUND`.  |
 | `Date range cannot be longer than 731 days`     | Narrow `startDate` and `endDate`                                     |
 | `Each phrase must be 2 to 200 characters long`  | Fix the search phrases                                               |
 | `Internal server error`                         | Something failed on our side. Try again shortly.                     |
