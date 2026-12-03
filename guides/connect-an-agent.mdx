@@ -9,26 +9,109 @@ description: "Give an AI agent the TaskAdmin tools."
 2. An [API key](/guides/api-keys), in its environment as `TASKADMIN_API_KEY`
 3. A client that can call a remote MCP server over HTTP with an `Authorization` header
 
-## As a remote MCP server
+Every setup below keeps the key out of the config file. The config holds a reference to `TASKADMIN_API_KEY`, and the client reads the key from its environment when it connects. The endpoint has no sessions and no stream, so it needs nothing kept open.
 
-Most agent runtimes take a remote MCP server as an address plus headers. The shape is usually close to this. Check your runtime's own documentation for the exact keys.
+## OpenClaw
+
+Put the key in the Gateway's environment file, `~/.openclaw/.env`:
+
+```sh
+TASKADMIN_API_KEY=tak_your_key_here
+```
+
+Then add the server. The single quotes keep `${TASKADMIN_API_KEY}` as written:
+
+```sh
+openclaw mcp set taskadmin '{"url":"https://api.taskadmin.ai/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer ${TASKADMIN_API_KEY}"}}'
+openclaw mcp doctor taskadmin
+```
+
+`doctor` checks the saved server and warns if a header holds a literal key. The tools appear as `taskadmin__get_context` and so on. See OpenClaw's [MCP guide](https://docs.openclaw.ai/tools/mcp).
+
+## Claude Code
+
+Export `TASKADMIN_API_KEY` in the shell that starts Claude Code, then add the server for every project:
+
+```sh
+claude mcp add-json --scope user taskadmin '{"type":"http","url":"https://api.taskadmin.ai/mcp","headers":{"Authorization":"Bearer ${TASKADMIN_API_KEY}"}}'
+claude mcp list
+```
+
+`claude mcp list` should show `taskadmin` as `Connected`. To share the server with a team, put the same entry under `mcpServers` in the project's `.mcp.json` instead. Each person then sets their own `TASKADMIN_API_KEY`. See Claude Code's [MCP guide](https://code.claude.com/docs/en/mcp).
+
+## Codex
+
+Export `TASKADMIN_API_KEY` in the shell that starts Codex, then add the server:
+
+```sh
+codex mcp add taskadmin --url https://api.taskadmin.ai/mcp --bearer-token-env-var TASKADMIN_API_KEY
+```
+
+That writes this to `~/.codex/config.toml`, which you can also edit by hand:
+
+```toml
+[mcp_servers.taskadmin]
+url = "https://api.taskadmin.ai/mcp"
+bearer_token_env_var = "TASKADMIN_API_KEY"
+```
+
+`codex mcp get taskadmin` shows the saved server.
+
+## Grok Build (formerly Cursor)
+
+Add the server to `~/.cursor/mcp.json` for every project, or to `.cursor/mcp.json` in one project. Both the Agents Window and the terminal read these files.
 
 ```json
 {
-  "mcp": {
-    "servers": {
-      "taskadmin": {
-        "url": "https://api.taskadmin.ai/mcp",
-        "headers": {
-          "Authorization": "Bearer ${TASKADMIN_API_KEY}"
-        }
+  "mcpServers": {
+    "taskadmin": {
+      "url": "https://api.taskadmin.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:TASKADMIN_API_KEY}"
       }
     }
   }
 }
 ```
 
-The endpoint has no sessions and no stream, so it needs nothing kept open.
+Grok Build uses `${env:NAME}` for environment variables. Set `TASKADMIN_API_KEY` in your shell profile or system environment, since remote servers do not read an `envFile`. See Grok Build's [MCP guide](https://docs.grok.com/build/agents-window/mcp).
+
+## Hermes Agent
+
+Put the key in `~/.hermes/.env`:
+
+```sh
+TASKADMIN_API_KEY=tak_your_key_here
+```
+
+Then add the server to `~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  taskadmin:
+    url: "https://api.taskadmin.ai/mcp"
+    headers:
+      Authorization: "Bearer ${TASKADMIN_API_KEY}"
+```
+
+Run `/reload mcp` in a chat to load it. The tools appear as `mcp__taskadmin__get_context` and so on. Every TaskAdmin tool is marked read-only, so `trust: untrusted` adds no approval prompt for them. See the Hermes [MCP config reference](https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference).
+
+## Other clients
+
+Most other clients take a remote MCP server as an address plus headers, in a shape close to this. Check the client's own documentation for the exact keys and for how it reads environment variables.
+
+```json
+{
+  "mcpServers": {
+    "taskadmin": {
+      "url": "https://api.taskadmin.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${TASKADMIN_API_KEY}"
+      }
+    }
+  }
+}
+```
 
 ## Without an MCP client
 
@@ -53,7 +136,7 @@ The tool's answer is JSON text in `result.content[0].text`.
 
 ## What to tell the agent
 
-Put these in the agent's instructions or skill:
+The endpoint sends these rules as its MCP `instructions` when a client connects. Clients that pass server instructions to the model need nothing more. Otherwise, put them in the agent's instructions or skill:
 
 - Call `get_context` first. It says which agents the key reads and what today's date is.
 - Answer from what the tools return. Say plainly when they return nothing.
