@@ -13,7 +13,7 @@ Add it to your agent as a remote MCP server over HTTP, with an [API key](/guides
 
 ## Tools
 
-Every tool only reads.
+Every tool only reads, and each is marked `readOnlyHint: true` for clients that treat read-only tools differently.
 
 | Tool                   | What it answers                                                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------- |
@@ -22,7 +22,7 @@ Every tool only reads.
 | `list_conversations`   | A page of conversations in a period. With `includeTranscripts`, each carries its full transcript. |
 | `get_conversation`     | One conversation in order: what was said, and each tool the agent called                          |
 | `list_tool_calls`      | The calls the agent made to its tools. Calls to a lead-saving tool are the leads it captured.     |
-| `get_analytics`        | Totals for a period: conversations, messages, tools, link clicks, busiest hours, by day           |
+| `get_analytics`        | Totals for a period: conversations, messages, tools, link clicks, time saved, busiest hours, devices, by day |
 | `list_link_clicks`     | Links visitors clicked in the agent's answers                                                     |
 
 Every conversation in an answer carries a `url` that opens it in the dashboard.
@@ -30,6 +30,8 @@ Every conversation in an answer carries a `url` that opens it in the dashboard.
 ## Arguments the tools share
 
 The tools read the public chat with your visitors. They never read the internal staff chat.
+
+`get_context` takes no arguments. `get_conversation` takes only `conversationId`. Every other tool takes `agent`, `from` and `to`. The three `list_` tools also take `page`.
 
 | Argument   | Meaning                                                                                              |
 | ---------- | ---------------------------------------------------------------------------------------------------- |
@@ -47,6 +49,8 @@ The tools read the public chat with your visitors. They never read the internal 
 | `limit`   | How many conversations to return: 1 to 50, default 20        |
 
 A conversation matches when any phrase appears in a message. Matching is by the words as written, ignoring case. It is not by meaning, so give several wordings: for weekend appointments try `weekend`, `saturday`, `sunday`.
+
+Search has no pages. When more conversations match than `limit`, the answer gives the total and a note to narrow the period.
 
 ### list_conversations
 
@@ -80,6 +84,25 @@ Use it to read a period and judge something search cannot find, such as question
 | ------------- | --------------------------------------------- |
 | `urlContains` | Only links whose address contains this text   |
 
+## What an answer looks like
+
+Each tool answers with one text item holding JSON. `get_context`:
+
+```json
+{
+  "agents": [{ "id": "3f2c1d4e-5a6b-4c7d-8e9f-0a1b2c3d4e5f", "name": "Front desk" }],
+  "can": "Read conversations, tool calls, link clicks and analytics for these agents. It cannot change anything.",
+  "key": "reporting-agent",
+  "keyExpiresAt": null,
+  "messageRetention": "Messages are deleted 60 days after a conversation starts. Counts are kept.",
+  "now": "2026-12-02T15:04:05.000Z",
+  "organization": "Example Dental",
+  "requestsPerMinute": 60
+}
+```
+
+The `list_` tools answer with the period they read, `page`, `totalPages` and a total: `totalConversations`, `totalCalls` or `totalClicks`.
+
 ## Check the address and the key
 
 ```sh
@@ -91,8 +114,9 @@ curl -s https://api.taskadmin.ai/mcp \
 
 ## How it behaves
 
-- **Transport.** Streamable HTTP without sessions. Each `POST` carries one JSON-RPC 2.0 message, or a batch of up to 10, and gets its answer back as JSON. There is no server-sent stream. `GET` and `DELETE` answer `405`.
-- **Methods.** `initialize`, `ping`, `tools/list` and `tools/call`.
+- **Transport.** Streamable HTTP without sessions. Each `POST` carries one JSON-RPC 2.0 message, or a batch of up to 10, and gets its answer back as JSON. There is no server-sent stream. `GET` answers `405`. There is no session to close with `DELETE`.
+- **Methods.** `initialize`, `ping`, `tools/list` and `tools/call`. `initialize` also returns the endpoint's `instructions` for the agent.
+- **Notifications.** A message with no `id`, such as `notifications/initialized`, answers `202` with no body.
 - **Problems.** A tool that cannot do its work answers with `isError: true` and a sentence that says why, such as `"from" must be before "to".`
 - **Old conversations.** A conversation older than 60 days has lost its messages. It is listed with its counts and a note that says so.
 - **Limits.** One tool call counts as one request against the key's 60 a minute. See [limits and errors](/api/limits-and-errors).

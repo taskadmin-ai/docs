@@ -31,21 +31,32 @@ On `/mcp`, a key problem is an HTTP status with a JSON body. On `/graphql`, the 
 
 | Message                                         | Meaning                                                              |
 | ----------------------------------------------- | -------------------------------------------------------------------- |
+| `Unauthorized`                                  | No key was sent. `401`.                                              |
 | `That API key is not valid`                     | The key is wrong or malformed. `401`.                                |
 | `That API key was revoked`                      | An Owner revoked it. `401`.                                          |
 | `That API key expired on 2026-11-30`            | Ask for a new one. `401`.                                            |
 | `This API key can make 60 requests a minute...` | Wait the number of seconds given. `429`.                             |
-| `API keys cannot do this`                       | The operation is not open to keys. `403`.                            |
+| `API keys cannot do this`                       | The operation is not open to keys. `403`, or error code `FORBIDDEN` over GraphQL. |
 | `Agent not found`                               | No such agent, or the key does not name it. Error code `NOT_FOUND`.  |
 | `Date range cannot be longer than 731 days`     | Narrow `startDate` and `endDate`                                     |
 | `Each phrase must be 2 to 200 characters long`  | Fix the search phrases                                               |
+| `Send at most 10 messages in one request.`      | Split the MCP batch. `400`.                                          |
 | `Internal server error`                         | Something failed on our side. Try again shortly.                     |
+
+A body that is not valid JSON answers `400` on `/mcp`.
 
 The `conversation` query answers `null`, not an error, for a conversation the key cannot read.
 
 ## MCP tool problems
 
-A tool that cannot do its work returns a normal JSON-RPC result with `isError: true` and a sentence in `content[0].text`. Protocol problems use JSON-RPC error codes:
+A tool that cannot do its work returns a normal JSON-RPC result with `isError: true` and a sentence in `content[0].text`. The sentence says what to fix. For example:
+
+- `"from" is not a date. Use the form 2026-11-01 or 2026-11-01T14:00:00Z.`
+- `This key cannot read an agent called "Billing". It reads: "Front desk".`
+- `No conversation "abc123" that this key can read.`
+- `"speaker" must be "visitor" or "agent".`
+
+Protocol problems use JSON-RPC error codes:
 
 | Code     | Meaning                       |
 | -------- | ----------------------------- |

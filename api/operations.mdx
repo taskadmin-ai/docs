@@ -87,7 +87,7 @@ query ($agentId: String!, $startDate: DateTime!, $endDate: DateTime!) {
 }
 ```
 
-Ask for `responses` only with `includeMessages: true`. Without it the query fails.
+Ask for `responses` only with `includeMessages: true`. Without it the query fails with `Cannot return null for non-nullable field Conversation.responses.`
 
 A conversation with `status: ARCHIVED` is older than 60 days. Its messages are gone and `responses` is empty.
 
@@ -173,13 +173,17 @@ query ($agentId: String!, $startDate: DateTime!, $endDate: DateTime!, $timezone:
     totalToolsCalled
     totalLinkClicks
     totalTimeSavedMinutes
+    avgTimeSavedPerConversation
     toolUsageBreakdown { toolName count }
     peakHours { hour conversationCount }
     deviceTypeBreakdown { desktop mobile tablet }
     dailyStats { date conversationCount messageCount linkClicks }
+    messageSourceBreakdown { source conversationCount }
   }
 }
 ```
+
+`messageSourceBreakdown` counts conversations by where the visitor started them, such as `CHAT` or `INLINE_SUGGESTION`. `initialMessageSource` on a conversation uses the same values.
 
 ## linkClicks
 
