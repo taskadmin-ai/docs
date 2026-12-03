@@ -10,6 +10,8 @@ description: "What changed in the API and the MCP endpoint."
 - `list_conversations` and `conversationsPaginated` with `includeMessages` now return every conversation in the period. They returned only a few.
 - The rate limit counts each MCP message and each GraphQL operation, not each HTTP request.
 - A rate-limited GraphQL operation has the error code `RATE_LIMITED`.
+- `get_analytics` and `conversationStats` refuse a `timezone` that is not an IANA time zone. They used to answer in UTC without saying so.
+- `DELETE /mcp` answers `405`, the same as `GET`. It answered `404`.
 
 **First release.**
 

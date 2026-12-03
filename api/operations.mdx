@@ -162,7 +162,7 @@ Totals and daily counts for an agent. These are kept after messages are deleted.
 | `agentId`        | `String!`   |                                                 |
 | `startDate`      | `DateTime!` |                                                 |
 | `endDate`        | `DateTime!` |                                                 |
-| `timezone`       | `String`    | IANA time zone for days and hours. Default UTC. |
+| `timezone`       | `String`    | IANA time zone for days and hours. Default UTC. A name that is not a time zone is an error. |
 
 ```graphql
 query ($agentId: String!, $startDate: DateTime!, $endDate: DateTime!, $timezone: String) {

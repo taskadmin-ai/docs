@@ -76,7 +76,7 @@ Use it to read a period and judge something search cannot find, such as question
 
 | Argument   | Meaning                                                                  |
 | ---------- | ------------------------------------------------------------------------ |
-| `timezone` | IANA time zone for days and hours, such as `America/Chicago`. Default UTC. |
+| `timezone` | IANA time zone for days and hours, such as `America/Chicago`. Default UTC. A name that is not a time zone is an error. |
 
 ### list_link_clicks
 
@@ -114,7 +114,7 @@ curl -s https://api.taskadmin.ai/mcp \
 
 ## How it behaves
 
-- **Transport.** Streamable HTTP without sessions. Each `POST` carries one JSON-RPC 2.0 message, or a batch of up to 10, and gets its answer back as JSON. There is no server-sent stream. `GET` answers `405`. There is no session to close with `DELETE`.
+- **Transport.** Streamable HTTP without sessions. Each `POST` carries one JSON-RPC 2.0 message, or a batch of up to 10, and gets its answer back as JSON. There is no server-sent stream. `GET` and `DELETE` answer `405`.
 - **Methods.** `initialize`, `ping`, `tools/list` and `tools/call`. `initialize` also returns the endpoint's `instructions` for the agent.
 - **Notifications.** A message with no `id`, such as `notifications/initialized`, answers `202` with no body.
 - **Problems.** A tool that cannot do its work answers with `isError: true` and a sentence that says why, such as `"from" must be before "to".`

@@ -40,6 +40,7 @@ On `/mcp`, a key problem is an HTTP status with a JSON body. On `/graphql`, the 
 | `Agent not found`                               | No such agent, or the key does not name it. Error code `NOT_FOUND`.  |
 | `Date range cannot be longer than 731 days`     | Narrow `startDate` and `endDate`                                     |
 | `Each phrase must be 2 to 200 characters long`  | Fix the search phrases                                               |
+| `"timezone" is not a time zone...`              | Use an IANA name such as `America/Chicago`. Error code `BAD_USER_INPUT`. |
 | `Send at most 10 messages in one request.`      | Split the MCP batch. `400`.                                          |
 | `Internal server error`                         | Something failed on our side. Try again shortly.                     |
 
@@ -55,6 +56,7 @@ A tool that cannot do its work returns a normal JSON-RPC result with `isError: t
 - `This key cannot read an agent called "Billing". It reads: "Front desk".`
 - `No conversation "abc123" that this key can read.`
 - `"speaker" must be "visitor" or "agent".`
+- `"timezone" is not a time zone. Use an IANA name such as America/Chicago.`
 
 Protocol problems use JSON-RPC error codes:
 
