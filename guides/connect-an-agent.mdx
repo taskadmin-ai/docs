@@ -30,6 +30,23 @@ Most agent runtimes take a remote MCP server as an address plus headers. The sha
 
 The endpoint has no sessions and no stream, so it needs nothing kept open.
 
+## OpenClaw
+
+[OpenClaw](https://docs.openclaw.ai) connects to remote MCP servers itself. Put the key in the Gateway's environment file, `~/.openclaw/.env`:
+
+```sh
+TASKADMIN_API_KEY=tak_your_key_here
+```
+
+Then add the server. The single quotes keep `${TASKADMIN_API_KEY}` as written, so the config holds a reference to the key and not the key itself:
+
+```sh
+openclaw mcp set taskadmin '{"url":"https://api.taskadmin.ai/mcp","transport":"streamable-http","headers":{"Authorization":"Bearer ${TASKADMIN_API_KEY}"}}'
+openclaw mcp doctor taskadmin
+```
+
+`doctor` checks the saved server and warns if a header holds a literal key. The agent gets the tools named with the server first, such as `taskadmin__get_context`.
+
 ## Without an MCP client
 
 The endpoint is plain JSON over HTTP. An agent that can run a shell command or make an HTTP request can call a tool directly:
@@ -53,7 +70,7 @@ The tool's answer is JSON text in `result.content[0].text`.
 
 ## What to tell the agent
 
-Put these in the agent's instructions or skill:
+The endpoint sends these rules as its MCP `instructions` when a client connects. Clients that pass server instructions to the model need nothing more. Otherwise, put them in the agent's instructions or skill:
 
 - Call `get_context` first. It says which agents the key reads and what today's date is.
 - Answer from what the tools return. Say plainly when they return nothing.
