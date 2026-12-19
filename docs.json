@@ -4,15 +4,25 @@
   "name": "TaskAdmin",
   "description": "Read your AI chat agent's conversations from your own tools and agents.",
   "colors": {
-    "primary": "#1565c0",
-    "light": "#5e92f3",
-    "dark": "#1565c0"
+    "primary": "#1C3A66",
+    "light": "#A9BCD9",
+    "dark": "#0F2340"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#0F2340"
+    }
+  },
+  "fonts": {
+    "family": "Manrope"
   },
   "logo": {
-    "light": "/logo/light.png",
-    "dark": "/logo/dark.png"
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://www.taskadmin.ai"
   },
-  "favicon": "/favicon.png",
+  "favicon": "/favicon.svg",
   "navigation": {
     "tabs": [
       {
