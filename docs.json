@@ -10,8 +10,15 @@
   },
   "background": {
     "color": {
-      "light": "#FFFFFF",
+      "light": "#FDF8EE",
       "dark": "#0F2340"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "og:image": "https://docs.taskadmin.ai/images/og.png",
+      "twitter:card": "summary_large_image",
+      "twitter:image": "https://docs.taskadmin.ai/images/og.png"
     }
   },
   "fonts": {
