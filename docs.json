@@ -21,6 +21,10 @@
       "twitter:image": "https://docs.taskadmin.ai/images/og.png"
     }
   },
+  "appearance": {
+    "default": "light",
+    "strict": true
+  },
   "fonts": {
     "family": "Manrope"
   },
